@@ -1,13 +1,24 @@
 We assume here that the computer has already been configured (drivers and software installed etc..)
 
-# Booting computer
+The main steps will be:
+- Boot computer
+- Check/load/install NVIDIA driver
+- Start user interface
+
+
+
+# 1. Booting computer
 
 - Boot using remove control / KVM
 - Select boot kernel: 4.18.0-25-lowlatency
 
-# NVIDIA driver
+# 2. NVIDIA driver
 
-Try nvidia-smi. If OK, you should see list of GPUs after a few seconds.
+Note: If the kernel has changed, you will need to recompile the kernel module (see section 2.2.). Otherwise, you simply need to ensure that the drivers are loaded.
+
+## 2.1. Loading drivers
+
+Try nvidia-smi. If OK (you should see list of GPUs after a few seconds) then skip this section.
 
 If you see this message:
 
@@ -56,4 +67,36 @@ You should get nothing, then confirm you can load the correct driver
     $ nvidia-smi
 
 you should get the correct output
+
+## 2.2. Recompiling drivers
+
+Trying with 410.93 (per nvidia website download instruction on Feb 17, 2019), and .run install script
+
+Unpack and install:
+
+    $ cd ~/soft/nvidia
+    $ ./NVIDIA-Linux-x86_64-410.93.run -x
+    $ cd NVIDIA-Linux-x86_64-410.93
+    $ sudo -i
+    $ cd /home/scexao/soft/nvidia/NVIDIA-Linux-x86_64-410.93/
+    $ export IGNORE_PREEMPT_RT_PRESENCE=1
+    $ ./nvidia-installer
+
+Answer the following questions:
+
+    Register kernel module: NO
+    Unable to find 32bit install: OK
+    Run Xconfig: NO
+
+
+NOTE: If encountering installation issues, might need to uninstall and try again:
+
+    $ sudo ./nvidia-installer --uninstall
+
+
+# 3. Start user interface
+
+Start x2go session from your console/computer.
+
+
 
