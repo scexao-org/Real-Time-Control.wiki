@@ -36,5 +36,24 @@ Then, unload nvidia
 
     $ sudo rmmod nvidia
 
+If you get an error like 
 
+    rmmod: ERROR: Module nvidia is in use
+
+this indicates that the kernel module is in use, you should kill the process that using the kmod:
+
+    $ sudo lsof /dev/nvidia*
+
+and then kill those process, then continue to unload the kmods
+
+
+Confirm you successfully unload those kmods
+
+    $ lsmod | grep nvidia
+
+You should get nothing, then confirm you can load the correct driver
+
+    $ nvidia-smi
+
+you should get the correct output
 
