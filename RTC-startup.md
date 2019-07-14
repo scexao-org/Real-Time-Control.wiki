@@ -16,18 +16,24 @@ If you see this message:
 Then, uninstall kernel modules.
 
 First, we should know which drivers are loaded.
+
     $ lsmod | grep nvidia
+
 You may get
+
     nvidia_uvm            634880  8
     nvidia_drm             53248  0
     nvidia_modeset        790528  1 nvidia_drm
     nvidia              12312576  86 nvidia_modeset,nvidia_uvm
 
 Our goal is to unload nvidia mod, so we should unload the module depend on nvidia
+
     $ sudo rmmod nvidia_drm
     $ sudo rmmod nvidia_modeset
     $ sudo rmmod nvidia_uvm
+
 Then, unload nvidia
+
     $ sudo rmmod nvidia
 
 
