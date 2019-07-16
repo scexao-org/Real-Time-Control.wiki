@@ -8,9 +8,11 @@
 
 ## OS and Configuration
 
+- [cacao guidelines](https://github.com/cacao-org/cacao/wiki/OS-install-(ubuntu))
 
 ## Software Installs
 
+- [software install](https://github.com/scexao-org/Real-Time-Control/wiki/Software-Installation)
 
 ## Startup
 
