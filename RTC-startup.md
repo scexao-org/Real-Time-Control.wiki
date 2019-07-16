@@ -17,6 +17,13 @@ The main steps will be:
 - Boot using remove control / KVM
 - Select boot kernel: 4.18.0-25-lowlatency
 
+---
+For new OS:
+
+
+    sudo ip route del default
+
+
 # 2. NVIDIA driver {#nvidiadriver}
 
 Note: If the kernel has changed, you will need to recompile the kernel module (see section 2.2.). Otherwise, you simply need to ensure that the drivers are loaded.

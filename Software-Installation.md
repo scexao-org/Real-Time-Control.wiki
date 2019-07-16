@@ -1,5 +1,216 @@
 We assume here that the OS has been installed according to cacao guidelines.
 
+
+
+
+# Network
+
+
+## DNS issue (unsolved)
+
+### Details
+
+```
+nslookup google.com
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+** server can't find google.com: SERVFAIL
+
+
+
+nslookup google.com 133.40.168.71
+Server:		133.40.168.71
+Address:	133.40.168.71#53
+
+Non-authoritative answer:
+Name:	google.com
+Address: 172.217.5.78
+Name:	google.com
+Address: 2607:f8b0:4007:80c::200e
+
+
+
+more /etc/resolv.conf 
+# This file is managed by man:systemd-resolved(8). Do not edit.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs must not access this file directly, but only through the
+# symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a different way,
+# replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0
+
+
+
+
+
+
+resolvectl status
+Global
+       LLMNR setting: no
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+          DNSSEC NTA: 10.in-addr.arpa
+                      16.172.in-addr.arpa
+                      168.192.in-addr.arpa
+                      17.172.in-addr.arpa
+                      18.172.in-addr.arpa
+                      19.172.in-addr.arpa
+                      20.172.in-addr.arpa
+                      21.172.in-addr.arpa
+                      22.172.in-addr.arpa
+                      23.172.in-addr.arpa
+                      24.172.in-addr.arpa
+                      25.172.in-addr.arpa
+                      26.172.in-addr.arpa
+                      27.172.in-addr.arpa
+                      28.172.in-addr.arpa
+                      29.172.in-addr.arpa
+                      30.172.in-addr.arpa
+                      31.172.in-addr.arpa
+                      corp
+                      d.f.ip6.arpa
+                      home
+                      internal
+                      intranet
+                      lan
+                      local
+                      private
+                      test
+
+Link 7 (enp27s0f1)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+Link 6 (ens4f1)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+Link 5 (enp27s0f0)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+Link 4 (ens4f0)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+Link 3 (enp1s0f1)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+Link 2 (enp1s0f0)
+      Current Scopes: none
+DefaultRoute setting: no
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+
+```
+
+
+```
+Link 3 (enp1s0f1)
+      Current Scopes: DNS
+       LLMNR setting: yes
+MulticastDNS setting: no
+  DNSOverTLS setting: no
+      DNSSEC setting: no
+    DNSSEC supported: no
+  Current DNS Server: 133.40.168.71
+         DNS Servers: 133.40.143.201
+                      133.40.168.71
+```
+
+### Workaround
+
+If this is a server edition, it looks like systemd-resolved is conflicting with netplan.
+trying:
+
+    sudo systemctl disable systemd-resolved
+
+overwriting file /etc/resolv.conf:
+
+	nameserver 133.40.168.71
+	nameserver 8.8.8.8
+
+Add scexaortc in /etc/hosts
+
+
+
+
+
+## x2go
+
+    sudo apt install x2goserver
+    sudo apt install --no-install-recommends lxde
+    sudo apt install terminator
+
+To increase number of desktops:
+
+    sudo apt install wmctrl
+
+And, from within x2go session:
+
+    wmctrl -n 8
+
+
+Destkop Preferences -> Appearance -> Background Color
+
+Terminator -> right click -> Preferences -> Profiles -> Font : Monospace Regular 9
+
+
+
+## Testing Latency
+
+See section in OS performance setup / tuning
+
+Can't install cpupower !
+
+
+
+
+
+
 # Install cacao
 
 Cacao and scripts:
