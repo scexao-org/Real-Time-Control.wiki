@@ -1,3 +1,6 @@
+[Home](https://github.com/scexao-org/Real-Time-Control/wiki)
+
+
 ## Hardware
 
 - [BIOS](https://github.com/scexao-org/Real-Time-Control/wiki/BIOS-setup)
