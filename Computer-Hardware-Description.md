@@ -38,14 +38,15 @@ OS on 960GB SSD intel
 
 Write speed, measured by command
 
-    dd if=/dev/zero of=/home/scexao/test1.img bs=10G count=1 oflag=dsync
+    fio --name TEST --eta-newline=5s --filename=fio-tempfile.dat --rw=write --size=500m --io_size=10g --blocksize=1024k --ioengine=libaio --fsync=10000 --iodepth=32 --direct=1 --numjobs=5 --runtime=60 --group_reporting
+
 
 
 Disk   |  Purpose   |mount point    | Write speed
 -------|-------------|------|----------------
-Intel SSD | main |root  | 181 MB/s
-22TB RAID0 | Temporary Data (for one night) | /mnt/md0 |644 MB/s
-120TB RAID6 | Data storage (multiple nights) | /mnt/sdata00 | 668 MB/s
+Intel SSD | main |root  | 488 MB/s
+22TB RAID0 | Temporary Data (for one night) | /mnt/md0 | 1189 MB/s
+120TB RAID6 | Data storage (multiple nights) | /mnt/sdata00 | 1567 MB/s
 
 
 Data storage (multiple nights) on RAID6:

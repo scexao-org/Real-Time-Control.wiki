@@ -2,16 +2,7 @@ We assume here that the OS has been installed according to cacao guidelines.
 
 
 
-
-
-### Get computer on network
-
-Set up DHCP to first connect the computer to the network.
-
-
-### System permissions and settings
-See google drive document
-
+# 1. Download and run system install script
 
 ### Install git
 
@@ -39,25 +30,17 @@ Log out, and log back in.
 
 
 
-# Drives
-
-    cd /mnt
-    sudo mkdir sdata00
-    sudo chown scexao sdata00/
-    sudo chgrp scexao sdata00/
-
-Add to /etc/fstab :
-
-```
-/dev/disk/by-uuid/6d878f66-9f8d-4893-bc1f-e0f0cd863c9e /mnt/sdata00 auto nosuid,nodev,nofail,x-gvfs-show 0 0
-```
-
-    sudo mount /mnt/sdata00
 
 
 
 
-# NVIDIA driver
+
+
+
+
+# 2. GPU tools
+
+## 2.1. NVIDIA driver
 
 ### Blacklist Nvidia nouveau driver
 
@@ -97,9 +80,9 @@ If prompted, answer as follows:
 - "Would you like to run the nvidia-xconfig utility to automatically update your X configuration file so that the NVIDIA X driver will be used when you restart X?  Any pre-existing X configuration file will be backed up." -> **NO**
 
 
-^^
 
-## CUDA 
+
+## 2.2. CUDA 
 
 ### Install
 
@@ -154,7 +137,7 @@ NOTE: To run graphics examples:
     sudo apt-get install libglu1-mesa libxi-dev libxmu-dev libglu1-mesa-dev freeglut3 freeglut3-dev
 
 
-## MAGMA
+## 2.3. MAGMA
 
 Install OpenBLAS, LAPACK, and gfortran:
 
@@ -181,13 +164,66 @@ Install magma:
     cd build
     cmake -DGPU_TARGET='sm_75,sm_61,sm_52' ..
     make -j20
+    sudo make install
     
+```
+?? Add to .bashrc:
+export LD_LIBRARY_PATH=/usr/local/magma/lib:$LD_LIBRARY_PATH
+export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/magma/lib/pkgconfig/
+```
+
+
+
+
+
+
+## 2.4.Tensor Flow
+
+### Anaconda
+
+Get the link to the latest installer bash script from https://www.anaconda.com/distribution:
+
+    cd ${HOME}/soft
+    wget https://repo.anaconda.com/archive/Anaconda3-2019.03-Linux-x86_64.sh
+    bash Anaconda3-2019.03-Linux-x86_64.sh
+    # Accept the default install directory, and say ok to running conda init
+    # Restart terminal
+    # By default, anaconda puts the environment name in the shell prompt. To disable this, do
+    conda config --set changeps1 False
+
+
+### Tensorflow
+
+Set up for tensorflow. now super easy thanks to conda!
+
+    # Make sure CUDA and NVIDIA drivers are already installed
+    # Make a new conda environment containing Tensorflow for GPU
+    conda create --name tf_gpu tensorflow-gpu
     
+Activate the new environment:
+
+    conda activate tf_gpu
+        
+ Note - to activate it and go back to the base environment, do
+ 
+     conda deactivate
+    
+While in the environment, install other useful packages, e.g.
+    
+    conda install astropy matplotlib keras ipython
+    
+Test the installation - within python, do:
+    
+    sess = tf.Session(config=tf.ConfigProto(log_device_placement=True))
+ 
+ and check it sees all the devices.
 
 
 
 
-# 2. Remote access
+
+
+# 3. Remote access
 
 ## When first connecting with x2go
 
