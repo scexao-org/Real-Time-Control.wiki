@@ -3,191 +3,193 @@ We assume here that the OS has been installed according to cacao guidelines.
 
 
 
-# Network
+
+### Get computer on network
+
+Set up DHCP to first connect the computer to the network.
 
 
-## DNS issue (unsolved)
-
-### Details
-
-```
-nslookup google.com
-Server:		127.0.0.53
-Address:	127.0.0.53#53
-
-** server can't find google.com: SERVFAIL
+### System permissions and settings
+See google drive document
 
 
+### Install git
 
-nslookup google.com 133.40.168.71
-Server:		133.40.168.71
-Address:	133.40.168.71#53
+    sudo apt install git
+    git config --global --user.email “my@email.com”
+    git config --global --user.name “my name”
+    git config credential.helper store
 
-Non-authoritative answer:
-Name:	google.com
-Address: 172.217.5.78
-Name:	google.com
-Address: 2607:f8b0:4007:80c::200e
+### Get RTC computer scripts and files
 
+    git clone https://github.com/scexao-org/Real-Time-Control
 
-
-more /etc/resolv.conf 
-# This file is managed by man:systemd-resolved(8). Do not edit.
-#
-# This is a dynamic resolv.conf file for connecting local clients to the
-# internal DNS stub resolver of systemd-resolved. This file lists all
-# configured search domains.
-#
-# Run "resolvectl status" to see details about the uplink DNS servers
-# currently in use.
-#
-# Third party programs must not access this file directly, but only through the
-# symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a different way,
-# replace this symlink by a static file or a different symlink.
-#
-# See man:systemd-resolved.service(8) for details about the supported modes of
-# operation for /etc/resolv.conf.
-
-nameserver 127.0.0.53
-options edns0
-
-
-
-
-
-
-resolvectl status
-Global
-       LLMNR setting: no
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-          DNSSEC NTA: 10.in-addr.arpa
-                      16.172.in-addr.arpa
-                      168.192.in-addr.arpa
-                      17.172.in-addr.arpa
-                      18.172.in-addr.arpa
-                      19.172.in-addr.arpa
-                      20.172.in-addr.arpa
-                      21.172.in-addr.arpa
-                      22.172.in-addr.arpa
-                      23.172.in-addr.arpa
-                      24.172.in-addr.arpa
-                      25.172.in-addr.arpa
-                      26.172.in-addr.arpa
-                      27.172.in-addr.arpa
-                      28.172.in-addr.arpa
-                      29.172.in-addr.arpa
-                      30.172.in-addr.arpa
-                      31.172.in-addr.arpa
-                      corp
-                      d.f.ip6.arpa
-                      home
-                      internal
-                      intranet
-                      lan
-                      local
-                      private
-                      test
-
-Link 7 (enp27s0f1)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-
-Link 6 (ens4f1)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-
-Link 5 (enp27s0f0)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-
-Link 4 (ens4f0)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-
-Link 3 (enp1s0f1)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-
-Link 2 (enp1s0f0)
-      Current Scopes: none
-DefaultRoute setting: no
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
+Add to file .profile:
 
 ```
+if [ -f $HOME/.profile_scexaoRTC ]; then
+    . $HOME/.profile_scexaoRTC
+fi
+```
+Then run install script:
 
+    ./scexaoRTCinstall
+
+Log out, and log back in.
+
+
+
+# Drives
+
+    cd /mnt
+    sudo mkdir sdata00
+    sudo chown scexao sdata00/
+    sudo chgrp scexao sdata00/
+
+Add to /etc/fstab :
 
 ```
-Link 3 (enp1s0f1)
-      Current Scopes: DNS
-       LLMNR setting: yes
-MulticastDNS setting: no
-  DNSOverTLS setting: no
-      DNSSEC setting: no
-    DNSSEC supported: no
-  Current DNS Server: 133.40.168.71
-         DNS Servers: 133.40.143.201
-                      133.40.168.71
+/dev/disk/by-uuid/6d878f66-9f8d-4893-bc1f-e0f0cd863c9e /mnt/sdata00 auto nosuid,nodev,nofail,x-gvfs-show 0 0
 ```
 
-### Workaround
-
-If this is a server edition, it looks like systemd-resolved is conflicting with netplan.
-trying:
-
-    sudo systemctl disable systemd-resolved
-
-overwriting file /etc/resolv.conf:
-
-	nameserver 133.40.168.71
-	nameserver 8.8.8.8
-
-Add scexaortc in /etc/hosts
+    sudo mount /mnt/sdata00
 
 
 
 
+# NVIDIA driver
 
-## x2go
+### Blacklist Nvidia nouveau driver
 
-    sudo apt install x2goserver
-    sudo apt install --no-install-recommends lxde
-    sudo apt install terminator
+    echo blacklist nouveau > /etc/modprobe.d/blacklist-nvidia-nouveau.conf
+    echo options nouveau modeset=0 >> /etc/modprobe.d/blacklist-nvidia-nouveau.conf
 
-To increase number of desktops:
+Confirm the content of the new modprobe config file:
 
-    sudo apt install wmctrl
+    cat /etc/modprobe.d/blacklist-nvidia-nouveau.conf
+    #> blacklist nouveau
+    #> options nouveau modeset=0
+
+
+Regenerate initramfs: 
+
+    sudo update-initramfs -u
+    
+Then reboot.
+
+### Install driver
+
+    cd $HOME
+    mkdir -p soft
+    cd soft
+    wget us.download.nvidia.com/XFree86/Linux-x86_64/430.34/NVIDIA-Linux-x86_64-430.34.run
+    chmod +x NVIDIA-Linux-x86_64-430.34.run 
+    ./NVIDIA-Linux-x86_64-430.34.run -x
+    sudo -i
+    cd /home/scexao/soft/NVIDIA-Linux-x86_64-430.34/
+    export IGNORE_PREEMPT_RT_PRESENCE=1
+    ./nvidia-installer
+
+If prompted, answer as follows:
+- "Register kernel module" -> **NO**
+- "Unable to find 32bit install" -> **OK**
+- "An incomplete installation of libglvnd was found. All of the essential libglvnd libraries are present, but one or more optional components are missing. Do  you want to install a full copy of libglvnd? This will overwrite any existing libglvnd libraries." -> **Install and Overwrite**
+- "Would you like to run the nvidia-xconfig utility to automatically update your X configuration file so that the NVIDIA X driver will be used when you restart X?  Any pre-existing X configuration file will be backed up." -> **NO**
+
+
+^^
+
+## CUDA 
+
+### Install
+
+    cd ${HOME}/soft
+    wget https://developer.nvidia.com/compute/cuda/10.1/Prod/local_installers/cuda_10.1.168_418.67_linux.run
+    chmod +x cuda_10.1.168_418.67_linux.run
+
+Run the installer:
+
+    sudo ./cuda_10.1.168_418.67_linux.run
+
+- accept EULA
+- unselect nvidia driver (already installed)
+- select install
+
+NOTE: these lines have been added to profile file:
+```
+export PATH=$PATH:/usr/local/cuda-10.1/bin
+export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/usr/local/cuda-10.1/lib64
+```
+
+Note: To uninstall the CUDA Toolkit, run the uninstall script in /usr/local/cuda-10.q/bin
+
+
+### Test
+
+Check CUBLAS performance
+
+    cd /home/scexao/NVIDIA_CUDA-10.1_Samples/0_Simple/matrixMulCUBLAS
+    make
+    ./matrixMulCUBLAS 
+
+Output:
+
+```
+[Matrix Multiply CUBLAS] - Starting...
+GPU Device 0: "GeForce RTX 2080 Ti" with compute capability 7.5
+
+GPU Device 0: "GeForce RTX 2080 Ti" with compute capability 7.5
+
+MatrixA(640,480), MatrixB(480,320), MatrixC(640,320)
+Computing result using CUBLAS...done.
+Performance= 5042.82 GFlop/s, Time= 0.039 msec, Size= 196608000 Ops
+Computing result using host CPU...done.
+Comparing CUBLAS Matrix Multiply with CPU results: PASS
+
+NOTE: The CUDA Samples are not meant for performance measurements. Results may vary when GPU Boost is enabled.
+```
+
+NOTE: To run graphics examples:
+
+    sudo apt-get install libglu1-mesa libxi-dev libxmu-dev libglu1-mesa-dev freeglut3 freeglut3-dev
+
+
+## MAGMA
+
+Install OpenBLAS, LAPACK, and gfortran:
+
+    sudo apt-get install libopenblas-base libopenblas-dev
+    sudo apt-get install liblapack-dev
+    sudo apt install gfortran
+
+
+GPU | Compute capability   | Architecture
+------|-----------------------------------|---------------
+RTX2080Ti  |  7.5     | Turing
+GTX1080Ti  | 6.1   | Pascal
+GTX980Ti    |  5.2  | Maxwell
+
+
+Install magma:
+
+    cd ${HOME}/soft
+    wget icl.utk.edu/projectsfiles/magma/downloads/magma-2.5.1-alpha1.tar.gz
+    gunzip magma-2.5.1-alpha1.tar.gz
+    tar -xvf magma-2.5.1-alpha1.tar
+    cd magma-2.5.1-alpha1
+    mkdir build
+    cd build
+    cmake -DGPU_TARGET='sm_75,sm_61,sm_52' ..
+    make -j20
+    
+    
+
+
+
+
+# 2. Remote access
+
+## When first connecting with x2go
 
 And, from within x2go session:
 
@@ -200,96 +202,7 @@ Terminator -> right click -> Preferences -> Profiles -> Font : Monospace Regular
 
 
 
-## Testing Latency
-
-See section in OS performance setup / tuning
-
-Can't install cpupower !
 
 
 
-
-
-
-# Install cacao
-
-Cacao and scripts:
-
-    sudo apt-get install cmake libreadline-dev libncurses5-dev libfftw3-dev libgsl-dev flex bison
-    mkdir src
-    cd src
-    git clone --recursive https://github.com/cacao-org/cacao cacao
-    cd cacao
-    git submodule foreach "(git checkout dev; git pull)"
-    git checkout dev; git pull
-    mkdir _build
-    cd _build
-    cmake ..
-    sudo make install
-    sudo ln -s /usr/local/bin/cacao /usr/local/bin/milk
-
-Post installation:
-
-    echo "/usr/local/lib" > usrlocal.conf
-    sudo mv usrlocal.conf /etc/ld.so.conf.d/
-    sudo ldconfig -v
-
-# Install RTC computer scripts
-
-    git clone https://github.com/scexao-org/Real-Time-Control
-    ln -s /home/scexao/Real-Time-Control/bin bin
-
-
-# Other tools and packages
-
-    sudo apt-get install geany gparted
-
-## GIT
-
-    git config --global --user.email “my@email.com”
-    git config --global --user.name “my name”
-    git config credential.helper store
-    
-    
-# DM driver
-
-
-Download driver file bmc_linux_sdk_2.2.tbz2
-
-    mkdir src/DMoptical
-    mv bmc_linux_sdk_2.2.tbz2 ./src/DMoptical/
-    cd src/DMoptical
-    tar -jxvf bmc_linux_sdk_2.2.tbz2
-    cd src
-
-Changes source code:
-
-~~~
- In drv/bmc_mdrv.c
-- #include <asm/uaccess.h>
-+ #include <linux/uaccess.h>
-
-In drv/bmc_mdrv.c
--#include <sys/ioctl.h>
-+#include <linux/ioctl.h>
-
-In drv/bmc_mdrv.c
-+#include <linux/uaccess.h>
-
-In lib/bmc_mdlib.c
-- #include <linux/ioctl.h>
-+#include <sys/ioctl.h>
-
-In tool/bmc_ltest.c
-+ #include <sys/time.h>
-
-~~~
-
-
-Compile and install:
-
-    make
-    cd ../bin
-    sudo insmod bmc_mdrv.ko
-    sudo chmod o+rw /dev/bmc_mdrv*
-
+ 
