@@ -26,6 +26,18 @@ Then run install script:
 
     ./scexaoRTCinstall
 
+The script will install a number of packages, configure the network interface, install cacao (without GPU support for now), and install the DM driver.
+
+Key directories used during the deployment are:
+
+Directory                   |  Description
+----------------------------|----------------
+$HOME/Real-Time-Control     | Sources, cloned from github
+
+
+
+
+
 Log out, and log back in.
 
 
