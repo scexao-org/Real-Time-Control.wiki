@@ -8,7 +8,8 @@
 
 ## OS and Configuration
 
-- [cacao guidelines](https://github.com/cacao-org/cacao/wiki/OS-install-(ubuntu))
+- [OS install (link)](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
+- [OS performance tuning (link)](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
 
 ## Software Installs
 

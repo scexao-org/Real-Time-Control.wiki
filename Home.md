@@ -8,7 +8,10 @@
 
 ## OS and Configuration
 
-OS and configuration are set up according to [cacao guidelines](https://github.com/cacao-org/cacao/wiki/OS-install-(ubuntu)).
+OS and configuration are set up according to cacao guidelines:
+
+- [OS install (link)](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
+- [OS performance tuning (link)](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
 
 
 ## Software Installs
