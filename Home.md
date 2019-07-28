@@ -6,6 +6,7 @@ The main installation steps for a fresh system are described in this page:
 - Install required software
 
 
+---
 
 
 ## 1. Hardware settings

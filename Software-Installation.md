@@ -32,8 +32,7 @@ Log out, and log back in.
 
 # 2. Install GPU tools
 
-See cacao instructions.
-
+See cacao instructions for [GPU tools install](https://github.com/cacao-org/cacao/wiki/GPU-tools).
 
 
 
