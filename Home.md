@@ -10,8 +10,8 @@
 
 OS and configuration are set up according to cacao guidelines:
 
-- [OS install (link)](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
-- [OS performance tuning (link)](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
+- [OS install](https://github.com/cacao-org/cacao/wiki/OS-install-RTC) (link to cacao instructions)
+- [OS performance tuning](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning) (link to cacao instructions)
 
 
 ## Software Installs
