@@ -133,6 +133,14 @@ start fpsCTRL and start dmcomb process
 
 Type "R" (for run) in dmcomb entry, then "x" to exit
 
+Note: if dmcomb refuses to start due to missing dmvolt stream, exit fpsCTRL ("x"), create dmvolt stream and restart fpsCTRL. To create the stream:
+
+    cacao
+    creaimshm dmvolt 50 50
+    exitCLI
+
+
+
 ## 3.3. MEMS DM
 
     dmrestart-new
