@@ -141,7 +141,7 @@ Note: if dmcomb refuses to start due to missing dmvolt stream, exit fpsCTRL ("x"
 
 
 
-## 3.3. MEMS DM
+## 3.4. MEMS DM
 
     dmrestart-new
 
