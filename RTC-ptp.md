@@ -8,7 +8,9 @@ Setting Precision Time Protocol (ptp)
 - ao188rtc ptpd2 version 2.3.1: slave
 - scexaoRTC ptpd2 version 2.3.1: slave
 
-Output log on slave side, see [ptpd2 man page](https://www.systutorials.com/docs/linux/man/8-ptpd2/) for output log fields. 
+Output log on slave side, see [ptpd2 man page](https://www.systutorials.com/docs/linux/man/8-ptpd2/) for output log fields.
+ 
+    # Timestamp, State, Clock ID, One Way Delay, Offset From Master, Slave to Master, Master to Slave, Observed Drift, Last packet Received, One Way Delay Mean, One Way Delay Std Dev, Offset From Master Mean, Offset From Master Std Dev, Observed Drift Mean, Observed Drift Std Dev, raw delayMS, raw delaySM
 
 ## scexaoCTRL - scexaoRTC
 
