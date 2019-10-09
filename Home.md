@@ -31,3 +31,6 @@ OS and configuration are set up according to cacao guidelines:
 
 - [RTC startup](https://github.com/scexao-org/Real-Time-Control/wiki/RTC-startup)
 
+## 5. ptp configuration
+
+- [ptp config](https://github.com/scexao-org/Real-Time-Control/wiki/RTC-ptp)

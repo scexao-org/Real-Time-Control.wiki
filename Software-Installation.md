@@ -26,20 +26,20 @@ Then run install script:
 
     ./scexaoRTCinstall
 
-The script will install a number of packages, configure the network interface, install cacao (without GPU support for now), and install the DM driver.
+The script will install a number of packages, configure the network interface and install the DM driver.
 
-Key directories and files used during the deployment are:
+Key directories and files used for the deployment are listed below.
+Sources are all located under directory $HOME/Real-Time-Control/, which is cloned from github repo.
 
-Directory                                                    |  Description
-------------------------------------------------------------------|----------------
-$HOME/Real-Time-Control/                           | Sources, cloned from github
-$HOME/Real-Time-Control/scexaoRTCinstall   | Install script
-$HOME/Real-Time-Control/scexaoRTCbin       | Misc executable scripts
-$HOME/Real-Time-Control/scexaoRTCconf     | Configuration files
-$HOME/Real-Time-Control/scexaoRTCprog    | Misc programs and drivers
-$HOME/Real-Time-Control/scexaoRTCsrc       | Source code
-
-
+Source                   |  Description                  | Deployment destination
+-----------------------------|--------------------------------------|----------------
+./scexaoRTCinstall   | Main Install script          | Executed to run deployment
+./scripts/                | Install scripts                 | Misc install scripts 
+./scexaoRTCbin/       | Misc executable scripts  | copied to $HOME/scexaoRTCbin/
+./scexaoRTCconf/     | Configuration files          | Deployed by confinstall script
+./scexaoRTCconf/confinstall | configuration deployment script | Executed by main install script
+./scexaoRTCprog/    | Misc programs and drivers | Compiled and deployed by main install script
+./scexaoRTCsrc/       | Source code and libs         | 
 
 
 
@@ -51,6 +51,15 @@ Log out, and log back in.
 # 2. Install GPU tools
 
 See cacao instructions for [GPU tools install](https://github.com/cacao-org/cacao/wiki/GPU-tools).
+
+
+
+# 3. Install and configure cacao
+
+
+    cd ~
+    ./Real-Time-Control/scripts/cacao-install
+    
 
 
 
