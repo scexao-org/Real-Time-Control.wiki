@@ -34,9 +34,13 @@ This can be helpfully done using the script:
 	Real-Time-Control/scripts/installNvidia_CUDA_MAGMA
 	
 **FIRST** check the script header for URLs / version numbers for the packages.
-**REBOOT**, and check:
+
+You'll have to reboot after the first step of the script (blacklisting nouveau).  
+At the end, it's recommended to reboot again, then check:
+
 - `nvidia-smi` works
 - `lsmod | grep nouveau` returns nothing
+- Execute a few of the CUDA samples as recommended on [GPU tools install](https://github.com/cacao-org/cacao/wiki/GPU-tools).
 
 
 # 2. Run system install script
