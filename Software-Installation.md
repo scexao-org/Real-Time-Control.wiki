@@ -31,9 +31,12 @@ Cacao instructions for [GPU tools install](https://github.com/cacao-org/cacao/wi
 
 This can be helpfully done using the script:
 
-	Real-Time-Control/installNvidia_CUDA_MAGMA
+	Real-Time-Control/scripts/installNvidia_CUDA_MAGMA
 	
 **FIRST** check the script header for URLs / version numbers for the packages.
+**REBOOT**, and check:
+- `nvidia-smi` works
+- `lsmod | grep nouveau` returns nothing
 
 
 # 2. Run system install script
