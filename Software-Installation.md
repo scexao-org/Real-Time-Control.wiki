@@ -1,17 +1,18 @@
-We assume here that the OS has been installed according to cacao guidelines.
+**We assume here that the OS has been installed according to cacao guidelines.**
 
 
+# 0. Download install script
 
-# 1. Download and run system install script
+### Configure git
 
-### Install git
-
-    sudo apt install git
-    git config --global --user.email “my@email.com”
-    git config --global --user.name “my name”
+    # sudo apt install git # git ships with recent Ubuntus
+    git config --global --user.email "scexaoRTC@naoj.org”
+    git config --global --user.name “scexaoRTC”
     git config credential.helper store
 
 ### Get RTC computer scripts and files
+
+Now its time to clone this repository. Perform the instructions from the README.md:
 
     git clone https://github.com/scexao-org/Real-Time-Control
 
@@ -22,11 +23,27 @@ if [ -f $HOME/.profile_scexaoRTC ]; then
     . $HOME/.profile_scexaoRTC
 fi
 ```
+
+# 1. Install GPU tools
+
+If not already done, install nvidia drivers and CUDA:
+Cacao instructions for [GPU tools install](https://github.com/cacao-org/cacao/wiki/GPU-tools).
+
+This can be helpfully done using the script:
+
+	Real-Time-Control/installNvidia_CUDA_MAGMA
+	
+**FIRST** check the script header for URLs / version numbers for the packages.
+
+
+# 2. Run system install script
+
 Then run install script:
 
     ./scexaoRTCinstall
 
 The script will install a number of packages, configure the network interface and install the DM driver.
+It will ask for a gpg passphrase for security-critical stuff that's backed in the repo. If it's lost, you'll have to manually run the steps in confinstall from what you find on the previous RTC install.
 
 Key directories and files used for the deployment are listed below.
 Sources are all located under directory $HOME/Real-Time-Control/, which is cloned from github repo.
@@ -35,11 +52,11 @@ Source                   |  Description                  | Deployment destinatio
 -----------------------------|--------------------------------------|----------------
 ./scexaoRTCinstall   | Main Install script          | Executed to run deployment
 ./scripts/                | Install scripts                 | Misc install scripts 
-./scexaoRTCbin/       | Misc executable scripts  | copied to $HOME/scexaoRTCbin/
-./scexaoRTCconf/     | Configuration files          | Deployed by confinstall script
-./scexaoRTCconf/confinstall | configuration deployment script | Executed by main install script
-./scexaoRTCprog/    | Misc programs and drivers | Compiled and deployed by main install script
-./scexaoRTCsrc/       | Source code and libs         | 
+./bin/       | Misc executable scripts  | copied to $HOME/scexaoRTCbin/
+./conf/     | Configuration files          | Deployed by confinstall script
+./conf/confinstall | configuration deployment script | Executed by main install script
+./prog/    | Misc programs and drivers | Compiled and deployed by main install script
+./src/       | Source code and libs         | 
 
 
 
@@ -48,17 +65,9 @@ Log out, and log back in.
 
 
 
-# 2. Install GPU tools
-
-See cacao instructions for [GPU tools install](https://github.com/cacao-org/cacao/wiki/GPU-tools).
-
-
-
 # 3. Install and configure cacao
 
-
-    cd ~
-    ./Real-Time-Control/scripts/cacao-install
+Now embedded in `scexaoRTCinstall` script
     
 
 

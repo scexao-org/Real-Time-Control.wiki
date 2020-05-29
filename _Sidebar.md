@@ -9,6 +9,8 @@
 
 ## OS and Configuration
 
+- [OS install - SCExAO RTC](https://github.com/cacao-org/Real-Time-Control/wiki/RTC_OS_Kernel)
+
 - [OS install (link)](https://github.com/cacao-org/cacao/wiki/OS-install-RTC)
 - [OS performance tuning (link)](https://github.com/cacao-org/cacao/wiki/OS-performance-tuning)
 
