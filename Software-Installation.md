@@ -6,8 +6,8 @@
 ### Configure git
 
     # sudo apt install git # git ships with recent Ubuntus
-    git config --global --user.email "scexaoRTC@naoj.org”
-    git config --global --user.name “scexaoRTC”
+    git config --global user.email "scexaoRTC@naoj.org”
+    git config --global user.name “scexaoRTC”
     git config credential.helper store
 
 ### Get RTC computer scripts and files
