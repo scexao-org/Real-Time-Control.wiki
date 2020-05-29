@@ -79,7 +79,7 @@ Now embedded in `scexaoRTCinstall` script
 
 
 
-# 3. Remote access
+# 4. Remote access
 
 ## When first connecting with x2go
 
