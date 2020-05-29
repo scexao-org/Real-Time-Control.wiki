@@ -31,7 +31,7 @@ And then for the technical instructions (OS install, kernel compilation, etc)
 
 
 
-## 3. Software Installs
+## 3. Software Installs (Includes GPU stuff: drivers, CUDA, MAGMA)
 
 - [Software install](https://github.com/scexao-org/Real-Time-Control/wiki/Software-Installation)
 
