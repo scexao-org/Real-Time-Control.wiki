@@ -22,7 +22,7 @@ OS and configuration are set up according to cacao guidelines. Those instruction
 
 Check this page for the summary of versions to be used on the SCExAO RTC
 
-- [OS install - SCExAO RTC](https://github.com/cacao-org/Real-Time-Control/wiki/RTC_OS_Kernel)
+- [OS install - SCExAO RTC](https://github.com/scexao-org/Real-Time-Control/wiki/RTC_OS_Kernel)
 
 And then for the technical instructions (OS install, kernel compilation, etc)
 
