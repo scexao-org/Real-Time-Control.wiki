@@ -21,18 +21,30 @@ Output log on slave side, see [ptpd2 man page](https://www.systutorials.com/docs
 
 On scexaoRTC
 
+    sudo ptpd -CEMU -u 10.20.20.1 -i ens5f0 # --> to sc1
+    sudo ptpd -CEMLnU -u 10.20.70.2 -i ens8f1 & # --> to sc1
+    sudo ptpd -CEMLnU -u 10.20.60.52 -i ens2f0 & # --> to MEC
+
+`C`: foreground
+`E`: peer-to-peer
+`M`: Master only
+`U`: Unicast packets only
+`L`: Ignore lock (multiple master processes)
+`n`: Do not alter clock
+
+
+
+on scexao2
+    sudo ptpd -sECVU -u 10.20.20.2 -i eth5 &
+
+On scexao1
+
     sudo ptpd -CMEU -u 10.20.20.2 -i eth5
 
-on scexaoRTC
+On MEC
 
-    sudo ptpd -sECVU -u 10.20.20.1 -i enp27s0f0
-
-## scexaoCTRL - ao188rtc
-
-On scexaoCTRL
-
-    sudo ptpd -CMEU -u <IPao188rtc, otherIPs...> -i eth2
-
-On ao188rtc
-
-    sudo ptpd2 -sECVU -u <IPscexaoCTRL> -i em1
+    sudo ptp4l -i eth2 -s
+    
+AO188
+etc etc
+    
