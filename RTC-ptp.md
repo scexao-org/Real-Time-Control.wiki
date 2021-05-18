@@ -35,15 +35,17 @@ On scexaoRTC
 
 
 on scexao2
+
     sudo ptpd -sECVU -u 10.20.20.2 -i eth5 &
 
 On scexao1
 
-    sudo ptpd -CMEU -u 10.20.20.2 -i eth5
+    sudo ptpd -sECVU -u 10.20.70.1 -i enp4s0f0 &
 
 On MEC
 
-    sudo ptp4l -i eth2 -s
+    sudo ptp4l -i eth2 -s # Not found how to make it work
+    sudo ptpd2 -sECVU -u 10.20.60.2 -i eth1 & # Working alternative
     
 AO188
 etc etc
