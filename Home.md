@@ -12,8 +12,8 @@ Essentially, this covers:
 
 ## 1. Hardware settings
 
-- [Hardware description](https://github.com/scexao-org/Real-Time-Control/wiki/Computer-Hardware-Description)
-- [BIOS](https://github.com/scexao-org/Real-Time-Control/wiki/BIOS-setup)
+- [[Hardware description]]
+- [[BIOS]]
 
 
 ## 2. OS and Configuration

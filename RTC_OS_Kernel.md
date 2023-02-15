@@ -79,13 +79,25 @@ Besides the ones given in the **Partitioning** above:
 		
 ### GRUB recap
 
-The ultimate GRUB command line (**TBC** if we will actually use isolcpus):
+2023-01 - for info, current sc5 and sc6 GRUB lines:
+
+scexao6: 
 ```
-GRUB_CMDLINE_LINUX_DEFAULT="intel_pstate=disable no_stf_barrier mds=off mitigations=off nosoftlockup intel_idle.max_cstate=0 processor.max_cstate=0 mce=ignore_ce idle=poll nmi_watchdog=0"
-```
-If we decide to go for hard CPU shielding, add to that:
-```
-"isolcpus=16-35 nohz=on nohz_full=16-35 rcu_nocbs=16-35 skewtick=on"
+newopts no_stf_barrier nomodeset mds=off processor.max_cstate=2 mitigations=off nosoftlockup mce=ignore_ce idle=poll nmi_watchdog=0 isolcpus=nohz,domain,managed_irq,6-15,22-31,100-110 nohz=on rcu_nocbs=6-15,22-31,100-110 pcie_aspm=off amd_iommu=off iommu=soft pci=realloc=off,pcie_scan_all,big_root_window pcie_port_pm=off skew_tick=1 rcutree.kthread_prio=95 swiotlb=8192
 ```
 
+scexao5:
+```
+no_stf_barrier mds=off mitigations=off nosoftlockup mce=ignore_ce idle=poll nmi_watchdog=0 isolcpus=nohz,domain,managed_irq,6-17,22-35 nohz=on nohz_full=6-17,22-35 rcu_nocbs=6-17,22-35 rcu_nocb_poll skew_tick=1 iommu=force intel_iommu=on pcie_aspm=off swiotlb=8192 pci=realloc=off,routeirq,pcie_scan_all,big_root_window pcie_port_pm=off rcutree.kthread_prio=95 kmemleak=off
+```
 
+Quick summary of those options (look up the official kernel doc):
+
+- `no_stf_barrier mds=off mitigations=off`: disable protection against some attacks [here](https://linuxreviews.org/HOWTO_make_Linux_run_blazing_fast_(again)_on_Intel_CPUs).
+- `nosoftlockup nmi_watchdog=0`: disable lockup/deadlock detectors.
+- `isolcpus=nohz,domain,managed_irq,6-17,22-35 nohz=on nohz_full=6-17,22-35 rcu_nocbs=6-17,22-35 rcu_nocb_poll skew_tick=1`: there's probably some redundancy there. Disable scheduler and timer ticks on chosen CPUs, and keep them as far away from any and all kernel housekeeping tasks.
+- `iommu=force intel_iommu=on pcie_aspm=off swiotlb=8192 pci=realloc=off,routeirq,pcie_scan_all,big_root_window pcie_port_pm=off`: related to IOMMU and PCI devices. Useful if 1/ lots of PCI devices and 2/ fast low latency requirements for PCI devices.
+	- `iommu=force intel_iommu=on` or `amd_iommu`: whether the kernel or a hardware chipset or something else is used for memmapping between PCI devices and RAM. Can completely bust DMA on some peripherals if its not configured right.
+	- `swiotlb=8192` allocate more software IO slabs than the default. Important if many PCI devices.
+	- `pci=realloc=off,routeirq,pcie_scan_all,big_root_window pcie_port_pm=off`: PCI power management disable and give a lot of room for PCI adressing.
+- `rcutree.kthread_prio=95`: give default permission of 95 to RCU threads. Convenient to avoid RCU stalls. This is for the `rcuc` threads that run one per CPU even on isolated cores. Yes that's higher than the userland RT workload, but if the `rcuc` thread doesn't get running cycles, the system is eventually gonna crash from a RCU deadlock.

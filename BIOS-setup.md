@@ -1,3 +1,5 @@
+# BIOS setup 
+
 ### Disable Hyperthreading
 
 Socket Configuration | Processor Configuration | Hyperthreading [ALL]: Disable
